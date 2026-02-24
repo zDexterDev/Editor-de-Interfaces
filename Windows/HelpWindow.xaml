@@ -1,0 +1,61 @@
+<Window x:Class="PatcherEditor.Windows.HelpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ajuda - Patcher Editor" Height="450" Width="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgDarker}"
+        Foreground="{StaticResource TextPrimary}">
+    
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+        <Style TargetType="Run" x:Key="KeyShortcut">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{StaticResource AccentColor}"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="📖 Guia Rápido" FontSize="24" FontWeight="Bold" Margin="0,0,0,20"/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="Atalhos de Teclado" FontWeight="Bold" FontSize="18" Margin="0,0,0,10"/>
+                
+                <Border Background="#333" CornerRadius="5" Padding="10">
+                    <StackPanel>
+                        <TextBlock><Run Style="{StaticResource KeyShortcut}">Ctrl + Z</Run> : Desfazer ação</TextBlock>
+                        <TextBlock><Run Style="{StaticResource KeyShortcut}">Ctrl + Y</Run> : Refazer ação</TextBlock>
+                        <TextBlock><Run Style="{StaticResource KeyShortcut}">Ctrl + S</Run> : Salvar projeto</TextBlock>
+                        <TextBlock><Run Style="{StaticResource KeyShortcut}">Delete</Run> : Excluir controles selecionados</TextBlock>
+                        <TextBlock><Run Style="{StaticResource KeyShortcut}">Setas</Run> : Mover controle (1px)</TextBlock>
+                        <TextBlock><Run Style="{StaticResource KeyShortcut}">Shift + Setas</Run> : Mover rápido (10px)</TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Dicas de Uso" FontWeight="Bold" FontSize="18" Margin="0,20,0,10"/>
+                <TextBlock Text="• Para mover controles, mantenha o botão ESQUERDO do mouse pressionado."/>
+                <TextBlock Text="• Use a barra de ferramentas para exportar componentes (.pwc) e reutilizá-los em outros projetos."/>
+                <TextBlock Text="• Clique com botão direito na lista de controles para opções extras."/>
+                <TextBlock Text="• Imagens devem estar na pasta 'images' ou suas subpastas."/>
+
+                <TextBlock Text="Formatos Suportados" FontWeight="Bold" FontSize="18" Margin="0,20,0,10"/>
+                <TextBlock Text="• Skin do Patcher (*.xml)"/>
+                <TextBlock Text="• Interface do Jogo (XML + Surfaces)"/>
+                <TextBlock Text="• Imagens: PNG, JPG, BMP, TGA, DDS"/>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <Button Grid.Row="2" Content="Fechar" Click="BtnClose_Click" Width="100" HorizontalAlignment="Right" Margin="0,20,0,0" Padding="5"/>
+    </Grid>
+</Window>

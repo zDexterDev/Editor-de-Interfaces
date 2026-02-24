@@ -1,0 +1,271 @@
+<Window x:Class="PatcherEditor.Windows.SetupWizard"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Configuração Inicial"
+        Width="600" Height="450"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#1E1E1E">
+    
+    <Window.Resources>
+        <!-- Estilo para botões -->
+        <Style x:Key="WizardButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#007ACC"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="20,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1C97EA"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#3F3F46"/>
+                    <Setter Property="Foreground" Value="#666666"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button" BasedOn="{StaticResource WizardButtonStyle}">
+            <Setter Property="Background" Value="#3F3F46"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#4F4F56"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Cabeçalho -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock x:Name="TxtTitle"
+                       Text="Configuração Inicial"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Foreground="White"/>
+            <TextBlock x:Name="TxtSubtitle"
+                       Text="Passo 1 de 2"
+                       FontSize="12"
+                       Foreground="#CCCCCC"
+                       Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <!-- Separador -->
+        <Border Grid.Row="1" 
+                Height="1" 
+                Background="#3F3F46" 
+                Margin="0,0,0,20"/>
+
+        <!-- Conteúdo (varia por passo) -->
+        <Grid Grid.Row="2">
+            <!-- Passo 1: Modo Patcher - Selecionar skin.xml -->
+            <StackPanel x:Name="PnlPatcherStep1" Visibility="Collapsed">
+                <TextBlock Text="Selecione o arquivo skin.xml do seu patcher:"
+                           FontSize="14"
+                           Foreground="White"
+                           Margin="0,0,0,15"/>
+                
+                <Border Background="#2D2D30"
+                        BorderBrush="#3F3F46"
+                        BorderThickness="1"
+                        CornerRadius="4"
+                        Padding="15">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBox x:Name="TxtSkinPath"
+                                 Grid.Row="0"
+                                 Background="#1E1E1E"
+                                 Foreground="White"
+                                 BorderBrush="#3F3F46"
+                                 BorderThickness="1"
+                                 Padding="10"
+                                 FontSize="12"
+                                 IsReadOnly="True"
+                                 Text="Nenhum arquivo selecionado"/>
+
+                        <Button Grid.Row="1"
+                                Content="📁 Procurar..."
+                                Style="{StaticResource WizardButtonStyle}"
+                                HorizontalAlignment="Left"
+                                Margin="0,10,0,0"
+                                Click="BtnBrowseSkin_Click"/>
+                    </Grid>
+                </Border>
+
+                <TextBlock x:Name="TxtImageFolder"
+                           Text=""
+                           FontSize="12"
+                           Foreground="#CCCCCC"
+                           Margin="0,15,0,0"
+                           TextWrapping="Wrap"/>
+            </StackPanel>
+
+            <!-- Passo 1: Modo Interface - Selecionar pasta interfaces -->
+            <StackPanel x:Name="PnlInterfaceStep1" Visibility="Collapsed">
+                <TextBlock Text="Selecione a pasta 'interfaces' do Perfect World:"
+                           FontSize="14"
+                           Foreground="White"
+                           Margin="0,0,0,15"/>
+                
+                <Border Background="#2D2D30"
+                        BorderBrush="#3F3F46"
+                        BorderThickness="1"
+                        CornerRadius="4"
+                        Padding="15">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBox x:Name="TxtInterfacesPath"
+                                 Grid.Row="0"
+                                 Background="#1E1E1E"
+                                 Foreground="White"
+                                 BorderBrush="#3F3F46"
+                                 BorderThickness="1"
+                                 Padding="10"
+                                 FontSize="12"
+                                 IsReadOnly="True"
+                                 Text="Nenhuma pasta selecionada"/>
+
+                        <Button Grid.Row="1"
+                                Content="📁 Procurar..."
+                                Style="{StaticResource WizardButtonStyle}"
+                                HorizontalAlignment="Left"
+                                Margin="0,10,0,0"
+                                Click="BtnBrowseInterfaces_Click"/>
+                    </Grid>
+                </Border>
+            </StackPanel>
+
+            <!-- Passo 2: Modo Interface - Selecionar pasta surfaces -->
+            <StackPanel x:Name="PnlInterfaceStep2" Visibility="Collapsed">
+                <TextBlock Text="Selecione a pasta 'surfaces' do Perfect World:"
+                           FontSize="14"
+                           Foreground="White"
+                           Margin="0,0,0,15"/>
+                
+                <Border Background="#2D2D30"
+                        BorderBrush="#3F3F46"
+                        BorderThickness="1"
+                        CornerRadius="4"
+                        Padding="15">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBox x:Name="TxtSurfacesPath"
+                                 Grid.Row="0"
+                                 Background="#1E1E1E"
+                                 Foreground="White"
+                                 BorderBrush="#3F3F46"
+                                 BorderThickness="1"
+                                 Padding="10"
+                                 FontSize="12"
+                                 IsReadOnly="True"
+                                 Text="Nenhuma pasta selecionada"/>
+
+                        <Button Grid.Row="1"
+                                Content="📁 Procurar..."
+                                Style="{StaticResource WizardButtonStyle}"
+                                HorizontalAlignment="Left"
+                                Margin="0,10,0,0"
+                                Click="BtnBrowseSurfaces_Click"/>
+                    </Grid>
+                </Border>
+            </StackPanel>
+
+            <!-- Passo 3: Modo Interface - Selecionar XML -->
+            <StackPanel x:Name="PnlInterfaceStep3" Visibility="Collapsed">
+                <TextBlock Text="Escolha qual interface deseja editar:"
+                           FontSize="14"
+                           Foreground="White"
+                           Margin="0,0,0,15"/>
+                
+                <Border Background="#2D2D30"
+                        BorderBrush="#3F3F46"
+                        BorderThickness="1"
+                        CornerRadius="4"
+                        Padding="15"
+                        MaxHeight="250">
+                    <ListBox x:Name="LstInterfaces"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             Foreground="White"
+                             FontSize="12"
+                             SelectionChanged="LstInterfaces_SelectionChanged">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Padding" Value="10"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#3E3E42"/>
+                                    </Trigger>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#007ACC"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                    </ListBox>
+                </Border>
+
+                <TextBlock x:Name="TxtXmlCount"
+                           Text=""
+                           FontSize="12"
+                           Foreground="#CCCCCC"
+                           Margin="0,10,0,0"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Botões de Navegação -->
+        <Grid Grid.Row="3" Margin="0,20,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="BtnCancel"
+                    Grid.Column="1"
+                    Content="Cancelar"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Click="BtnCancel_Click"/>
+
+            <Button x:Name="BtnNext"
+                    Grid.Column="3"
+                    Content="Próximo ›"
+                    Style="{StaticResource WizardButtonStyle}"
+                    IsEnabled="False"
+                    Click="BtnNext_Click"/>
+        </Grid>
+    </Grid>
+</Window>

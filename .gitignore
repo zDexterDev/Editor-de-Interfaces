@@ -1,0 +1,14 @@
+bin/
+obj/
+Release/
+Debug/
+Publish/
+
+*.exe
+*.dll
+*.rar
+*.zip
+*.pdb
+
+*.sqlite*
+.vs/

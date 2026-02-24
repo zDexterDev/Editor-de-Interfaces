@@ -1,0 +1,27 @@
+# Build
+bin/
+obj/
+build/
+*.pdb
+*.ilk
+
+# Logs
+*.log
+
+# SQLite
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Visual Studio
+.vs/
+*.VC.db
+
+# PW Assets grandes
+elements.data
+*.pck
+*.pk
+
+# Configs sensíveis
+config.lua
+db.json
